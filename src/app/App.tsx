@@ -36,7 +36,11 @@ function App() {
       newRoute = route;
     }
     if(newRoute.page != activeRoute.page || newRoute.slug != activeRoute.slug) {
-      setHistory([...history, activeRoute]);
+      if(newRoute.page !== "notf")
+      {
+        setHistory([...history, activeRoute]);
+      } 
+
       setActiveRoute(newRoute);
     }
     
