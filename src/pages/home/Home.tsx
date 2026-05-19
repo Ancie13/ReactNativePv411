@@ -45,5 +45,14 @@ export default function Home() {
             </Text>
         </TouchableOpacity>
 
+        <TouchableOpacity style={HomeStyle.item} onPress={() => navigate("notf")}>
+            <Image
+                style={HomeStyle.img}
+                source={require("../../features/assets/img/notf.png")} />
+            <Text style={HomeStyle.text}>
+                Not Found 
+            </Text>
+        </TouchableOpacity>
+
     </View>;
 };

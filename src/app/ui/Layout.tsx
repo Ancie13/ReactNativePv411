@@ -8,6 +8,7 @@ import Calc from "../../pages/calc/Calc";
 import Rate from "../../pages/rate/Rate";
 import Anim from "../../pages/anim/Anim";
 import Game from "../../pages/game/Game";
+import NotFound from "../../pages/exceptions/NotFound";
 
 export default function Layout()
 {
@@ -29,9 +30,10 @@ export default function Layout()
             {activeRoute.page === "home" ? <Home/>
              : activeRoute.page === "anim" ? <Anim/>
              : activeRoute.page === "game" ? <Game/>
+             : activeRoute.page === "notf" ? <NotFound/>
              : activeRoute.page === "calc" ? <Calc/>
              : activeRoute.page == "rate" ? <Rate />
-             : <Text>Not Found</Text>}
+             : <NotFound/>}
         </View>
 
     {width < height && 
