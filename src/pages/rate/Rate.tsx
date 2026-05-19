@@ -1,24 +1,66 @@
-import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Image, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import RateStyle from "./ui/RateStyle";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import NbuDao from "../../entities/nbu/api/NbuDao";
 import INbuRate from "../../entities/nbu/model/INbuRate";
+import DatePicker from 'react-native-date-picker';
+
 
 export default function Rate() {
     const [rates, setRates] = useState<Array<INbuRate>>([]);
+    const [ratesShown, setRatesShown] = useState<Array<INbuRate>>([]);
+    const [fragment, setFragment] = useState<string>("");
+    const [date, setDate] = useState(new Date());
+    const [open, setOpen] = useState(false);
 
-    useEffect(() => {
-        // fetch() - bad practice
-        NbuDao    // good practice
-        .loadRates()
+    const updateRates = (dt?:Date|undefined) => {
+        NbuDao
+        .loadRates(dt)
         .then(setRates)
         .catch(console.error);
-    }, []);
+    };
+
+    useEffect(updateRates, []);
+
+    useEffect(() => {
+        if(rates.length > 0) {
+            setDate(Date.fromDotted(rates[0].exchangedate));
+        }
+    }, [rates]); 
+
+    const filter = () => {
+        if(fragment === "")
+        {
+            setRatesShown([...rates]);
+        }
+        else
+        {
+            setRatesShown(rates.filter(r => r.cc.includes(fragment)));
+        }
+    }
+
+    useEffect(filter, [fragment, rates]);
 
     return <View style={RateStyle.container}>
-        <Text style={RateStyle.pageTitle}>Курси НБУ</Text>
+        <View style={RateStyle.titleRow}>
+            <View style={RateStyle.searchView}>
+                <Image
+                    source={require("../../features/assets/img/search.png")}
+                    style={RateStyle.searchImg}
+                    />
+                <TextInput
+                    value={fragment}
+                    onChangeText={setFragment}
+                    style={RateStyle.searchInput}/>
+            </View>
+            <Text style={RateStyle.pageTitle}>Курси НБУ</Text>
+            <TouchableOpacity style={RateStyle.rateDateBtn} onPress={() => setOpen(true)}>
+                <Text style={RateStyle.rateDate}>{date.toDateString()}</Text>
+            </TouchableOpacity>
+        </View>
+        
         <ScrollView style={RateStyle.ratesContainer}>
-            {rates.map((r,i) => 
+            {ratesShown.map((r,i) => 
             <TouchableOpacity 
                 key={r.cc} 
                 style={[
@@ -38,6 +80,21 @@ export default function Rate() {
                 <Text style={RateStyle.rateItemRate}>{r.rate}</Text>
             </TouchableOpacity>)}
         </ScrollView>
+
+
+        <DatePicker
+            modal
+            mode="date"
+            open={open}
+            date={date}
+            onConfirm={(date) => {
+                setOpen(false);
+                updateRates(date);
+            }}
+            onCancel={() => {
+                setOpen(false);
+            }}
+        />
     </View>;
 }
 

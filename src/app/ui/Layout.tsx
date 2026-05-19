@@ -6,6 +6,8 @@ import AppContext from "../../features/context/AppContext";
 import Home from "../../pages/home/Home";
 import Calc from "../../pages/calc/Calc";
 import Rate from "../../pages/rate/Rate";
+import Anim from "../../pages/anim/Anim";
+import Game from "../../pages/game/Game";
 
 export default function Layout()
 {
@@ -25,6 +27,8 @@ export default function Layout()
 
         <View style={LayoutStyle.content}>
             {activeRoute.page === "home" ? <Home/>
+             : activeRoute.page === "anim" ? <Anim/>
+             : activeRoute.page === "game" ? <Game/>
              : activeRoute.page === "calc" ? <Calc/>
              : activeRoute.page == "rate" ? <Rate />
              : <Text>Not Found</Text>}
@@ -48,6 +52,18 @@ export default function Layout()
                 <Image 
                     style={LayoutStyle.bottomBarImg}
                     source={require("../../features/assets/img/rate.png")} />
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={() => navigate("anim")}>
+                <Image 
+                    style={LayoutStyle.bottomBarImg}
+                    source={require("../../features/assets/img/anim.png")} />
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={() => navigate("game")}>
+                <Image 
+                    style={LayoutStyle.bottomBarImg}
+                    source={require("../../features/assets/img/game.jpg")} />
             </TouchableOpacity>
     
         </View>
