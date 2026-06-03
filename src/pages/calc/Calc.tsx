@@ -192,12 +192,32 @@ export default function Calc() {
         });
     };
 
+    const textOverflow = (str: string):number => {
+        if(str.length < 12) return 48.0;
+        let nums = 0;
+        let spaces = 0;
+        let symbols = 0;
+        for (let i = 0; i < str.length; i++) {
+            if(str[i] === ' ') {
+                spaces += 1;
+            }
+            else if(str[i] === ',' || str[i] === '-' ) {
+                symbols += 1;
+            }
+            else {
+                nums += 1;
+            }
+        }
+        let resizedCount = nums + spaces/2 + symbols/2
+        return str.length <= 12 ? 48.0 : 12 * 48.0 / resizedCount;
+    }
+
     const portraitView = () => {
         return <View style={CalcStyle.container}>
             <Text style={CalcStyle.title}>Calculator</Text>
             <Text style={CalcStyle.expression}>{calcState.expression}</Text>
             <Text style={[CalcStyle.result, {
-                fontSize: calcState.result.length <= 12 ? 48.0 : 12 * 48.0 / calcState.result.length,
+                fontSize: textOverflow(calcState.result),
                 }]}>{calcState.result}</Text>
 
             <View style={CalcStyle.memory}>
