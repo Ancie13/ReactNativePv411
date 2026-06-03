@@ -30,7 +30,7 @@ const CalcStyle = StyleSheet.create({
   },
   memory: {
     flex: 2,
-    backgroundColor: "#252525"
+    flexDirection: "row",
     //backgroundColor: "red"
   },
   keyboard: {

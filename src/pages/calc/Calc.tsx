@@ -201,7 +201,12 @@ export default function Calc() {
                 }]}>{calcState.result}</Text>
 
             <View style={CalcStyle.memory}>
-                <Text>Memory Buttons row</Text>
+                <CalcButton buttonType={CalcButtonTypes.memoryDisabled} title='MC'></CalcButton>
+                <CalcButton buttonType={CalcButtonTypes.memoryDisabled} title='MR'></CalcButton>
+                <CalcButton buttonType={CalcButtonTypes.memoryEnabled} title='M+'></CalcButton>
+                <CalcButton buttonType={CalcButtonTypes.memoryEnabled} title='M-'></CalcButton>
+                <CalcButton buttonType={CalcButtonTypes.memoryEnabled} title='MS'></CalcButton>
+                <CalcButton buttonType={CalcButtonTypes.memoryDisabled} title={"M\uFE40"}></CalcButton>
             </View>
 
             <View style={CalcStyle.keyboard}>

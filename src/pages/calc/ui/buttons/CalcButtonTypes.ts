@@ -1,7 +1,9 @@
 const CalcButtonTypes = {
     digit: "digit",
     operation: "operation",
-    equal: "equal"
+    equal: "equal",
+    memoryEnabled: "memoryEnabled",
+    memoryDisabled: "memoryDisabled"
 } as const;
 
 

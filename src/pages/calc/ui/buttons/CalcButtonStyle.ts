@@ -29,7 +29,16 @@ const CalcButtonStyle = StyleSheet.create({
     },
     labelEqual: {
         color: Colors.primary
-    }
+    },
+    bgMemory: {
+        backgroundColor: "#202020"
+    },
+    labelMemoryEnabled: {
+        color: Colors.onPrimary,
+    },
+    labelMemoryDisabled: {
+        color: Colors.secondary
+    },
 });
 
 export default CalcButtonStyle;
